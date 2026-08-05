@@ -7,31 +7,44 @@ function AddProblem({ addProblem }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    addProblem({ name, difficulty, status });
+    if (!name.trim()) return;
+    addProblem({ name: name.trim(), difficulty, status, id: Date.now() });
     setName("");
   };
 
   return (
-    <form onSubmit={handleSubmit} className="form">
+    <form onSubmit={handleSubmit} className="manual-add-form">
       <input
-        placeholder="Problem Name"
+        type="text"
+        className="manual-input"
+        placeholder="Problem name / title..."
         value={name}
         onChange={(e) => setName(e.target.value)}
         required
       />
 
-      <select onChange={(e) => setDifficulty(e.target.value)}>
-        <option>Easy</option>
-        <option>Medium</option>
-        <option>Hard</option>
+      <select
+        className="manual-select"
+        value={difficulty}
+        onChange={(e) => setDifficulty(e.target.value)}
+      >
+        <option value="Easy">Easy</option>
+        <option value="Medium">Medium</option>
+        <option value="Hard">Hard</option>
       </select>
 
-      <select onChange={(e) => setStatus(e.target.value)}>
-        <option>Solved</option>
-        <option>Unsolved</option>
+      <select
+        className="manual-select"
+        value={status}
+        onChange={(e) => setStatus(e.target.value)}
+      >
+        <option value="Solved">Solved</option>
+        <option value="Revisit">Revisit</option>
       </select>
 
-      <button>Add</button>
+      <button type="submit" className="manual-add-btn">
+        + Add
+      </button>
     </form>
   );
 }
